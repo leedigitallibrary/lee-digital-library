@@ -1,84 +1,293 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lee Digital Library</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lee Digital Library</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "Noto Sans Thai", Arial, sans-serif;
+  background: #f5f7fa;
+  color: #222;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #16324f, #245b7a);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 55px;
+}
+
+header h1 {
+  margin: 10px 0;
+  font-size: 38px;
+}
+
+header p {
+  margin: 0;
+  font-size: 17px;
+  opacity: 0.9;
+}
+
+/* Navigation */
+nav {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #244b63;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #d08b28;
+}
+
+/* Main */
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* Search */
+.search-box {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.search-box input {
+  width: 90%;
+  max-width: 650px;
+  padding: 16px 20px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #245b7a;
+}
+
+/* Welcome */
+.welcome {
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.welcome h2 {
+  margin-top: 0;
+  color: #16324f;
+}
+
+/* Categories */
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  color: #16324f;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 18px;
+  text-align: center;
+  text-decoration: none;
+  color: #222;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.card-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin: 8px 0;
+  color: #16324f;
+}
+
+.card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Footer */
+footer {
+  margin-top: 50px;
+  background: #16324f;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+footer p {
+  margin: 5px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+  header {
+    padding: 40px 15px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 6px 7px;
+    font-size: 14px;
+  }
+
+  .welcome {
+    padding: 25px 18px;
+  }
+
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>📚 Lee Digital Library</h1>
-    <p>Digital Library for Knowledge, Culture and Learning</p>
-  </header>
+<header>
+  <div class="logo">📚</div>
+  <h1>Lee Digital Library</h1>
+  <p>Digital Library for Knowledge, Culture and Learning</p>
+</header>
 
-  <nav>
-    <a href="#">หน้าแรก</a>
-    <a href="#">หนังสือ</a>
-    <a href="#">พระไตรปิฎก</a>
-    <a href="#">หนังสือสวดมนต์</a>
-    <a href="#">วิดีโอ</a>
-    <a href="#">งานวิจัย</a>
-    <a href="#">รูปภาพ</a>
-    <a href="#">เอกสาร</a>
-  </nav>
+<nav>
+  <a href="#">หน้าแรก</a>
+  <a href="#books">หนังสือ</a>
+  <a href="#tipitaka">พระไตรปิฎก</a>
+  <a href="#prayer">หนังสือสวดมนต์</a>
+  <a href="#videos">วิดีโอ</a>
+  <a href="#research">งานวิจัย</a>
+  <a href="#images">รูปภาพ</a>
+  <a href="#documents">เอกสาร</a>
+</nav>
 
-  <main>
+<main>
 
-    <section>
-      <h2>ยินดีต้อนรับสู่ Lee Digital Library</h2>
-      <p>
-        ห้องสมุดดิจิทัลสำหรับรวบรวมหนังสือ พระไตรปิฎก
-        หนังสือสวดมนต์ วิดีโอ งานวิจัย รูปภาพ และเอกสาร
-      </p>
-    </section>
+  <div class="search-box">
+    <input
+      type="search"
+      placeholder="🔎 ค้นหาหนังสือ พระไตรปิฎก งานวิจัย และเอกสาร..."
+    >
+  </div>
 
-    <section>
-      <h2>📚 คลังความรู้</h2>
+  <section class="welcome">
+    <h2>ยินดีต้อนรับสู่ Lee Digital Library</h2>
 
-      <div>
-        <h3>📖 หนังสือ</h3>
-        <p>รวบรวมหนังสือและตำราต่าง ๆ</p>
-      </div>
+    <p>
+      ห้องสมุดดิจิทัลสำหรับรวบรวมและเผยแพร่
+      หนังสือ พระไตรปิฎก หนังสือสวดมนต์ วิดีโอ
+      งานวิจัย รูปภาพ และเอกสารเพื่อการเรียนรู้
+    </p>
+  </section>
 
-      <div>
-        <h3>📜 พระไตรปิฎก</h3>
-        <p>รวบรวมพระไตรปิฎกและข้อมูลพระพุทธศาสนา</p>
-      </div>
+  <div class="section-title">
+    <h2>📚 คลังความรู้</h2>
+    <p>เลือกหมวดหมู่ที่ต้องการ</p>
+  </div>
 
-      <div>
-        <h3>🙏 หนังสือสวดมนต์</h3>
-        <p>รวบรวมหนังสือสวดมนต์</p>
-      </div>
+  <section class="categories">
 
-      <div>
-        <h3>🎥 วิดีโอ</h3>
-        <p>รวบรวมวิดีโอเพื่อการศึกษาและเผยแผ่ความรู้</p>
-      </div>
+    <a class="card" id="books" href="#">
+      <div class="card-icon">📖</div>
+      <h3>หนังสือ</h3>
+      <p>รวบรวมหนังสือและตำราต่าง ๆ</p>
+    </a>
 
-      <div>
-        <h3>📝 งานวิจัย</h3>
-        <p>รวบรวมงานวิจัยและบทความวิชาการ</p>
-      </div>
+    <a class="card" id="tipitaka" href="#">
+      <div class="card-icon">📜</div>
+      <h3>พระไตรปิฎก</h3>
+      <p>รวบรวมพระไตรปิฎกและข้อมูลทางพระพุทธศาสนา</p>
+    </a>
 
-      <div>
-        <h3>🖼️ รูปภาพ</h3>
-        <p>คลังรูปภาพและสื่อประกอบการเรียนรู้</p>
-      </div>
+    <a class="card" id="prayer" href="#">
+      <div class="card-icon">🙏</div>
+      <h3>หนังสือสวดมนต์</h3>
+      <p>รวบรวมหนังสือสวดมนต์สำหรับการศึกษาและปฏิบัติ</p>
+    </a>
 
-      <div>
-        <h3>📂 เอกสาร</h3>
-        <p>รวบรวมเอกสารและไฟล์เพื่อการศึกษา</p>
-      </div>
+    <a class="card" id="videos" href="#">
+      <div class="card-icon">🎥</div>
+      <h3>วิดีโอ</h3>
+      <p>คลังวิดีโอเพื่อการศึกษาและเผยแพร่ความรู้</p>
+    </a>
 
-    </section>
+    <a class="card" id="research" href="#">
+      <div class="card-icon">📝</div>
+      <h3>งานวิจัย</h3>
+      <p>รวบรวมงานวิจัยและบทความวิชาการ</p>
+    </a>
 
-  </main>
+    <a class="card" id="images" href="#">
+      <div class="card-icon">🖼️</div>
+      <h3>รูปภาพ</h3>
+      <p>คลังรูปภาพสำหรับการศึกษาและการเผยแพร่</p>
+    </a>
 
-  <footer>
-    <p>© 2026 Lee Digital Library</p>
-  </footer>
+    <a class="card" id="documents" href="#">
+      <div class="card-icon">📂</div>
+      <h3>เอกสาร</h3>
+      <p>รวบรวมเอกสารและไฟล์เพื่อการเรียนรู้</p>
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>📚 Lee Digital Library</p>
+  <p>Digital Library for Knowledge, Culture and Learning</p>
+  <p>© 2026 Lee Digital Library</p>
+</footer>
 
 </body>
 </html>
